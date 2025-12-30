@@ -1,4 +1,13 @@
 import streamlit as st
+
+try:
+    from sklearn.decomposition import PCA
+    from sklearn.preprocessing import StandardScaler
+    st.success("scikit-learn imported successfully!")
+except Exception as e:
+    st.error(f"Import error: {e}")
+
+import streamlit as st
 import pandas as pd
 import numpy as np
 from sklearn.decomposition import PCA
@@ -49,4 +58,5 @@ if st.button("📈 Run PCA Analysis"):
 # =====================
 if st.button("🔮 Predict (Demo)"):
     result = round(value_1 * 0.5 + value_2 * 0.3, 2)
+
     st.success(f"📌 Result based on selected features: {result}")
